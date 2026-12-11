@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-210815-4EA2-MinimalProjectiveToricTwoDesignsInEveryDimension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every positive integer $n$ admit a projective toric two-design $X\\subseteq P(T^n)$ with exactly $n(n-1)+1$ points?",
+          "title": "Minimal projective toric two-designs in every dimension",
+          "value": "This question asks whether the proven lower bound is the exact minimum for projective toric two-designs in every positive integer dimension."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，是否存在恰有 $n(n-1)+1$ 个点的射影环面二设计 $X\\subseteq P(T^n)$？",
+          "title": "每个维数中的最小射影环面二设计",
+          "value": "本题问已证的点数下界是否在每个正整数维数都等于射影环面二设计的实际最少点数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joseph T. Iosue",
+          "T. C. Mooney",
+          "Adam Ehrenberg",
+          "Alexey V. Gorshkov"
+        ],
+        "locator": "Section Five, page Sixteen, the first question under Minimal projective toric designs. 第五节第十六页，最小射影环面设计小标题下的第一个问题。",
+        "path": "README.md",
+        "prior_credit": "Iosue, Sharma, Gullans, and Albert established the lower bound for two-designs in the work cited as Reference Fourteen. The proposing authors give the general lower bound, the equality case for the weights, and the construction in the dimensions covered by James Singer's difference sets.",
+        "revision": "18ea880e89053501670891bdf194c58403d81dd6",
+        "sha256": "f6712a22278c9f32e0f0e154c2395ff58523a3938d54aa62143d93211cb88aac"
+      },
+      "state": "preparing",
+      "target_digest": "0323c27cfe8c7f51b71f764eeb089f949ae117e3f2d45b2a80f43ceff72c63f3"
+    }
+  }
 }
