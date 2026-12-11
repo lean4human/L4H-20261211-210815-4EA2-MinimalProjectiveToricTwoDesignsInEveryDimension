@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one remains included and has a single projective point. The source asks about positive finite dimensions.",
+      "clause": "positive-dimensions",
+      "conclusion": "The witness can depend on the chosen dimension, just as the source asks for a design in each dimension.",
+      "definitions": "The dimension counts angle coordinates before taking the diagonal quotient, as in the notation of Definition Two dot Four.",
+      "dependencies": "Section Five fixes the quantifier, with the finite-dimensional conventions from Definitions Two dot One and Two dot Four.",
+      "hypotheses": "The finite positive dimension permits the first coordinate and agrees with the finite-dimensional lower-bound question.",
+      "nonvacuity": "For each positive dimension the quantifier requires a witness, so even one dimension without a witness would refute the frozen assertion.",
+      "quantifiers": "The source asks about all dimensions, and Lean places the existence of a design inside the quantifier over positive integers.",
+      "scope_and_credit": "The four authors listed in the source proposed this particular existence question under the minimal-design heading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The predecessor expression is well defined on positive natural numbers, and in dimension one it gives the required single point.",
+      "clause": "saturating-cardinality",
+      "conclusion": "Lean requires equality with one plus the dimension times its predecessor, which is the lower bound preceding the question.",
+      "definitions": "The cardinality of a finite set counts distinct representatives and thus distinct projective points by uniqueness of the representatives.",
+      "dependencies": "Proposition Two dot Thirteen and the opening sentence of the relevant Section Five paragraph identify the bound for degree two.",
+      "hypotheses": "The bound is for projective toric designs of degree two. The degree is fixed at two and the dimension can be any positive integer.",
+      "nonvacuity": "The specified cardinality is at least one and forces actual attainment in each dimension.",
+      "quantifiers": "The exact point count is required of the witness in every positive integer dimension.",
+      "scope_and_credit": "The proposing authors generalize the earlier degree-two lower bound credited to Iosue, Sharma, Gullans, and Albert.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the representative condition forces the only phase to zero, as the quotient by the whole circle requires.",
+      "clause": "projective-representatives",
+      "conclusion": "The chosen representatives and the projective points are in bijection and the moment character is invariant under the diagonal shift.",
+      "definitions": "Real angles implement phases modulo a full revolution. Subtracting a vector’s first phase from every coordinate gives the unique vector with first phase zero in its diagonal coset.",
+      "dependencies": "Definitions Two dot One and Two dot Four and the representative paragraph before Equation Five justify the coordinate model.",
+      "hypotheses": "The proof of positive dimension makes the zero-based first coordinate valid. In the source and both translations this coordinate has index one.",
+      "nonvacuity": "Every ambient projective point has such a representative, so the representative condition imposes exactly the quotient convention.",
+      "quantifiers": "Every point of the witness must have first coordinate zero in the representation used by the target.",
+      "scope_and_credit": "The source authors spell out the representative convention. The same convention applies to arbitrary finite witnesses, including ones without the identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Four equal indices give the constant character. A repeated pair matches only when both entries of the other pair are the same repeated index.",
+      "clause": "second-moment-criterion",
+      "conclusion": "The weighted design moment is one when the pairs agree as multisets and zero otherwise. In the unnormalized finite sum these values are the cardinality and zero.",
+      "definitions": "The angle character uses the first two phases with positive signs and the other two with negative signs. The two permitted pairings express equality of two-element multisets with multiplicity.",
+      "dependencies": "Definition Two dot Five and Equation Five give the criterion. The normalized to unnormalized conversion uses the equal weights from Proposition Two dot Fourteen.",
+      "hypotheses": "The witness is a finite set on the representative slice and the paper tests normalized Haar moments against the finite weighted measure.",
+      "nonvacuity": "The zero branch tests nonconstant characters in dimensions above one. The all-equal branch tests the constant character.",
+      "quantifiers": "All four coordinate indices range independently over the chosen dimension, so repetitions are tested in both index pairs.",
+      "scope_and_credit": "The moment criterion in Equation Five applies to arbitrary witnesses. The subgroup and overlap constraints belong to other questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness size is one in dimension one and is positive in every other permitted dimension, so the conversion always has a nonzero denominator.",
+      "clause": "equality-weights-and-normalization",
+      "conclusion": "Multiplying a source moment by the size gives the Lean sum. Conversely, dividing the Lean sum by the positive size recovers all moments with the required positive weights.",
+      "definitions": "Positive point masses give the finite weighted measure. The common mass is the reciprocal of the size after equality in the bound.",
+      "dependencies": "Propositions Two dot Thirteen and Two dot Fourteen control the sharp cardinality and weights. Equation Five controls the normalized complex moment.",
+      "hypotheses": "Proposition Two dot Fourteen applies because the degree is even and the design attains the bound. A zero-mass point, if included, could be removed and would contradict the lower bound.",
+      "nonvacuity": "The cardinality equality gives a nonempty witness and the diagonal moment has mass one. The conversion works in both directions for the chosen witness.",
+      "quantifiers": "At the required size, the weight is fixed for every point and the same scalar relates each quadruple moment to the finite sum.",
+      "scope_and_credit": "The equal weight conclusion is credited to Proposition Two dot Fourteen. Applying it here preserves the scope of the Section Five question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a5c846f643a8e60ce4cf54be2ca5c9d9c7360e83104ef56436218b9899a5b104",
+  "repository": "lean4human/L4H-20261211-210815-4EA2-MinimalProjectiveToricTwoDesignsInEveryDimension",
+  "reviewer_operation": "site-review-A6HIvXQ-FsWugcIw-3jv5pqm6gncfhImziN6mRcoiuQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first question under Minimal projective toric designs in Section Five is covered in full. The clauses account for every positive dimension, distinct finite witnesses with the stated sharp cardinality, the diagonal quotient, all second moments, and the positive weights. Definitions Two dot One, Two dot Four, and Two dot Five, Equation Five, and Propositions Two dot Thirteen and Two dot Fourteen bridge the paper and the frozen Lean statement in both directions. The adjacent subgroup and higher-order questions have their own source wording and scope.",
+  "source_digest": "f6712a22278c9f32e0f0e154c2395ff58523a3938d54aa62143d93211cb88aac",
+  "target_id": "proposition"
+}

@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does every positive integer $n$ admit a projective toric two-design $X\\subseteq P(T^n)$ with exactly $n(n-1)+1$ points?",
+      "id": "positive-dimensions",
+      "lean_fragment": "∀ (n : ℕ) (hn : 0 < n),\n    ∃ X : Finset (Fin n → Real.Angle),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a projective toric two-design $X\\subseteq P(T^n)$ with exactly $n(n-1)+1$ points?",
+      "id": "saturating-cardinality",
+      "lean_fragment": "∃ X : Finset (Fin n → Real.Angle),\n      X.card = n * (n - 1) + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T=\\mathbb{R}/(2\\pi\\mathbb{Z})$ and let $P(T^n)=T^n/T$ be the quotient by the diagonal copy of $T$. Represent each point by its unique $\\phi\\in T^n$ with $\\phi_1=0$.",
+      "id": "projective-representatives",
+      "lean_fragment": "∀ φ ∈ X, φ ⟨0, hn⟩ = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite set $X$ is a projective toric two-design if it admits positive real point weights $w_\\phi$ such that, for every $a,b,c,d\\in\\{1,\\ldots,n\\}$, including repeated indices, the moments satisfy\n\n$$\n\\sum_{\\phi\\in X} w_\\phi \\exp\\bigl(\\mathrm{i}(\\phi_a+\\phi_b-\\phi_c-\\phi_d)\\bigr)\n=\n\\begin{cases}\n1 & \\text{if } \\{\\!\\{a,b\\}\\!\\}=\\{\\!\\{c,d\\}\\!\\},\\\\\n0 & \\text{otherwise}.\n\\end{cases}\n$$\n\nThe double braces denote multisets.",
+      "id": "second-moment-criterion",
+      "lean_fragment": "∀ a b c d : Fin n,\n        X.sum (fun φ => (Real.Angle.toCircle (φ a + φ b - φ c - φ d) : ℂ)) =\n          if (a = c ∧ b = d) ∨ (a = d ∧ b = c) then (X.card : ℂ) else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The double braces denote multisets. At the cardinality in the question, Proposition Two dot Fourteen gives $w_\\phi=1/|X|$ for every $\\phi\\in X$.",
+      "id": "equality-weights-and-normalization",
+      "lean_fragment": "∀ a b c d : Fin n,\n        X.sum (fun φ => (Real.Angle.toCircle (φ a + φ b - φ c - φ d) : ℂ)) =\n          if (a = c ∧ b = d) ∨ (a = d ∧ b = c) then (X.card : ℂ) else 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-18ea880e89053501670891bdf194c58403d81dd6",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks for a finite set of distinct projective phases attaining the lower bound in each positive dimension. It uses representatives whose first coordinate is zero and checks the second moments with equal weights for every four coordinate indices, including repeated ones.",
+      "credit": "Joseph T. Iosue, T. C. Mooney, Adam Ehrenberg, and Alexey V. Gorshkov posed this question. The paper credits Joseph T. Iosue, Kunal Sharma, Michael J. Gullans, and Victor V. Albert with the earlier lower bound for designs of degree two. The proposing authors give the general bound and equality case for weights and use James Singer’s difference sets for the known family of examples.",
+      "motivation": "The known lower bound leaves open whether the exact minimum is attained in every positive integer dimension. Singer difference sets give attaining designs in infinitely many dimensions. The obstruction in dimension seven rules out group designs at the bound and leaves existence of a general design open in the source.",
+      "statement": "Does every positive integer $n$ admit a projective toric two-design $X\\subseteq P(T^n)$ with exactly $n(n-1)+1$ points?",
+      "title": "Minimal projective toric two-designs in every dimension"
+    },
+    "zh": {
+      "contribution": "形式命题要求每个正整数维数都存在由互异射影相位组成且达到点数下界的有限集。它取首坐标为零的代表，以等权形式核对任意四个坐标指标的二阶矩，允许下标重复。",
+      "credit": "约瑟夫·伊奥苏、穆尼、亚当·埃伦伯格和阿列克谢·戈尔什科夫提出本题。原文将较早的二设计点数下界归功于约瑟夫·伊奥苏、库纳尔·夏尔马、迈克尔·格兰斯和维克托·阿尔伯特。提问作者给出一般下界及取等时的等权结论，并利用詹姆斯·辛格的差集构造已知的一族设计。",
+      "motivation": "已知点数下界，问题是每个正整数维数中能否达到这个下界。辛格差集给出无穷多个维数的构造。七维的障碍排除了达到下界的群设计，原文仍将一般点集的存在性留作开放问题。",
+      "statement": "对每个正整数 $n$，是否存在恰有 $n(n-1)+1$ 个点的射影环面二设计 $X\\subseteq P(T^n)$？",
+      "title": "每个维数中的最小射影环面二设计"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-210815-4EA2-MinimalProjectiveToricTwoDesignsInEveryDimension",
+  "review_scope": {
+    "boundary_cases": "Dimension one gives a single projective phase with its sole coordinate equal to zero. The lower bound is one and the only coordinate quadruple falls in the equal-multiset branch. In higher dimensions the two matched pairings also handle repeated indices.",
+    "correspondence": {
+      "conclusion": "In every such dimension the question asserts existence of a design attaining exactly the lower bound, one plus the dimension times its predecessor.",
+      "correspondence": "The quotient and its normalized representatives are in bijection by subtracting the first phase from every coordinate. At the lower bound, Proposition Two dot Fourteen forces equal positive weights. Multiplying or dividing the normalized second moment by the positive cardinality gives the two directions of correspondence between the source design condition and the finite complex sum.",
+      "definitions": "Definitions Two dot One, Two dot Four, and Two dot Five specify the angle circle, its diagonal projective quotient, and the moments to be matched against normalized Haar measure. Equation Five gives the moment criterion on the representatives with first coordinate zero.",
+      "hypotheses": "The dimension is a positive integer. A witness is a finite set of distinct projective phases. Repeated coordinate indices are included in all of the moment tests.",
+      "reviewer": "site-review-A6HIvXQ-FsWugcIw-3jv5pqm6gncfhImziN6mRcoiuQ",
+      "scope": "This is the original universal existence question. The adjacent minimum-size subgroup question and Conjecture Four dot Nine about square-sized designs with overlap conditions are separately posed assertions.",
+      "source_statement": "The first question under Minimal projective toric designs in Section Five asks whether the point count lower bound for projective toric designs of degree two is attained in every dimension."
+    },
+    "dependencies": "The mathematical identification uses the circle and quotient definitions, Equation Five, and Propositions Two dot Thirteen and Two dot Fourteen of the source. In Lean the target uses Mathlib finite sets, real angles, and the angle map to the complex unit circle.",
+    "domains": "Dimensions range over positive natural numbers, indices over all coordinates of the given dimension, and phases over the real angle circle. The points form a finite set, and its moments take values in the complex numbers.",
+    "nonvacuity": "The positivity assumption admits dimension one and every higher finite integer dimension. Each dimension requires a witness with at least one point, and moments with four equal indices require total weight one.",
+    "preparer": "site-publication-18ea880e89053501670891bdf194c58403d81dd6",
+    "reviewer": "site-review-A6HIvXQ-FsWugcIw-3jv5pqm6gncfhImziN6mRcoiuQ",
+    "source_sha256": "f6712a22278c9f32e0f0e154c2395ff58523a3938d54aa62143d93211cb88aac",
+    "target_digest": "0323c27cfe8c7f51b71f764eeb089f949ae117e3f2d45b2a80f43ceff72c63f3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joseph T. Iosue",
+      "T. C. Mooney",
+      "Adam Ehrenberg",
+      "Alexey V. Gorshkov"
+    ],
+    "locator": "Section Five, page Sixteen, the first question under Minimal projective toric designs. 第五节第十六页，最小射影环面设计小标题下的第一个问题。",
+    "path": "README.md",
+    "prior_credit": "Iosue, Sharma, Gullans, and Albert established the lower bound for two-designs in the work cited as Reference Fourteen. The proposing authors give the general lower bound, the equality case for the weights, and the construction in the dimensions covered by James Singer's difference sets.",
+    "revision": "18ea880e89053501670891bdf194c58403d81dd6",
+    "sha256": "f6712a22278c9f32e0f0e154c2395ff58523a3938d54aa62143d93211cb88aac"
+  },
+  "source_digest": "f6712a22278c9f32e0f0e154c2395ff58523a3938d54aa62143d93211cb88aac",
+  "sources": {
+    "README.md": {
+      "sha256": "f6712a22278c9f32e0f0e154c2395ff58523a3938d54aa62143d93211cb88aac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (hn : 0 < n),\n    ∃ X : Finset (Fin n → Real.Angle),\n      X.card = n * (n - 1) + 1 ∧\n      (∀ φ ∈ X, φ ⟨0, hn⟩ = 0) ∧\n      (∀ a b c d : Fin n,\n        X.sum (fun φ => (Real.Angle.toCircle (φ a + φ b - φ c - φ d) : ℂ)) =\n          if (a = c ∧ b = d) ∨ (a = d ∧ b = c) then (X.card : ℂ) else 0)\n",
+    "state": "preparing",
+    "target_digest": "0323c27cfe8c7f51b71f764eeb089f949ae117e3f2d45b2a80f43ceff72c63f3"
+  },
+  "target_id": "proposition"
+}
