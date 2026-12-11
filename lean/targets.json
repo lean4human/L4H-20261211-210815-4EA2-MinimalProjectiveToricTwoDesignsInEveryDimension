@@ -24,6 +24,30 @@
           "value": "本题问已证的点数下界是否在每个正整数维数都等于射影环面二设计的实际最少点数。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one gives a single projective phase with its sole coordinate equal to zero. The lower bound is one and the only coordinate quadruple falls in the equal-multiset branch. In higher dimensions the two matched pairings also handle repeated indices.",
+        "correspondence": {
+          "conclusion": "In every such dimension the question asserts existence of a design attaining exactly the lower bound, one plus the dimension times its predecessor.",
+          "correspondence": "The quotient and its normalized representatives are in bijection by subtracting the first phase from every coordinate. At the lower bound, Proposition Two dot Fourteen forces equal positive weights. Multiplying or dividing the normalized second moment by the positive cardinality gives the two directions of correspondence between the source design condition and the finite complex sum.",
+          "definitions": "Definitions Two dot One, Two dot Four, and Two dot Five specify the angle circle, its diagonal projective quotient, and the moments to be matched against normalized Haar measure. Equation Five gives the moment criterion on the representatives with first coordinate zero.",
+          "hypotheses": "The dimension is a positive integer. A witness is a finite set of distinct projective phases. Repeated coordinate indices are included in all of the moment tests.",
+          "reviewer": "site-review-A6HIvXQ-FsWugcIw-3jv5pqm6gncfhImziN6mRcoiuQ",
+          "scope": "This is the original universal existence question. The adjacent minimum-size subgroup question and Conjecture Four dot Nine about square-sized designs with overlap conditions are separately posed assertions.",
+          "source_statement": "The first question under Minimal projective toric designs in Section Five asks whether the point count lower bound for projective toric designs of degree two is attained in every dimension."
+        },
+        "dependencies": "The mathematical identification uses the circle and quotient definitions, Equation Five, and Propositions Two dot Thirteen and Two dot Fourteen of the source. In Lean the target uses Mathlib finite sets, real angles, and the angle map to the complex unit circle.",
+        "domains": "Dimensions range over positive natural numbers, indices over all coordinates of the given dimension, and phases over the real angle circle. The points form a finite set, and its moments take values in the complex numbers.",
+        "evidence": {
+          "audit_sha256": "f7d46fb8903dfb3f5ea7805d804be76491d36fe648277ccf61f6e3dc459d9cdc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a5c846f643a8e60ce4cf54be2ca5c9d9c7360e83104ef56436218b9899a5b104"
+        },
+        "nonvacuity": "The positivity assumption admits dimension one and every higher finite integer dimension. Each dimension requires a witness with at least one point, and moments with four equal indices require total weight one.",
+        "preparer": "site-publication-18ea880e89053501670891bdf194c58403d81dd6",
+        "reviewer": "site-review-A6HIvXQ-FsWugcIw-3jv5pqm6gncfhImziN6mRcoiuQ",
+        "source_sha256": "f6712a22278c9f32e0f0e154c2395ff58523a3938d54aa62143d93211cb88aac",
+        "target_digest": "0323c27cfe8c7f51b71f764eeb089f949ae117e3f2d45b2a80f43ceff72c63f3"
+      },
       "source": {
         "authors": [
           "Joseph T. Iosue",
@@ -37,7 +61,7 @@
         "revision": "18ea880e89053501670891bdf194c58403d81dd6",
         "sha256": "f6712a22278c9f32e0f0e154c2395ff58523a3938d54aa62143d93211cb88aac"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0323c27cfe8c7f51b71f764eeb089f949ae117e3f2d45b2a80f43ceff72c63f3"
     }
   }
